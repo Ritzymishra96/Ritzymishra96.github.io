@@ -6,11 +6,13 @@ const { title, description = 'Ritesh Kumar, test automation engineer building to
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f8fc" />
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header>
-      <nav>
+      <nav aria-label="Main navigation">
         <a class="brand" href="/">Ritesh Kumar</a>
         <a href="/#about">About</a>
         <a href="/#skills">Skills</a>
@@ -19,8 +21,8 @@ const { title, description = 'Ritesh Kumar, test automation engineer building to
         <a class="button" href="/#contact">Contact me</a>
       </nav>
     </header>
-    <main><slot /></main>
-    <footer>
+    <main id="main-content"><slot /></main>
+    <footer aria-label="Social and contact links">
       <a href="https://github.com/Ritzymishra96">GitHub</a>
       <a href="https://linkedin.com/in/ritesh-kumar-96743515a/">LinkedIn</a>
       <a href="https://leetcode.com/u/rm41327/">LeetCode</a>
@@ -29,22 +31,90 @@ const { title, description = 'Ritesh Kumar, test automation engineer building to
   </body>
 </html>
 <style is:global>
-  :root { color-scheme: light; --bg:#fff; --card:#fff; --ink:#171b3a; --line:#dfe3ef; --accent:#4338ca; --on:#fff; --pass:#087a50; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#12142b; --card:#1b1e3d; --ink:#eceefd; --line:#343963; --accent:#a9a4ff; --on:#12142b; --pass:#4ed6a0; } }
-  html { scroll-behavior:smooth; scroll-padding-top:5rem; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,sans-serif; line-height:1.6; }
-  header { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav, main, footer { max-width:62rem; margin:auto; padding:1rem 1.25rem; }
-  nav, footer, .actions { display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; }
-  a { color:var(--accent); }
-  nav a { color:var(--ink); text-decoration:none; }
-  nav .brand { font-weight:800; margin-right:auto; }
-  a.button { background:var(--accent); color:var(--on); padding:.5rem 1rem; border-radius:.4rem; text-decoration:none; }
-  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.1; margin:0 0 1rem; }
-  h2 { font-size:1.7rem; margin:0 0 1rem; }
-  section { padding:3.5rem 0; border-bottom:1px solid var(--line); }
-  .hero { display:flex; flex-wrap:wrap-reverse; gap:2.5rem; align-items:center; }
-  .hero > div { flex:1 1 20rem; }
+  :root {
+    color-scheme: light;
+    --bg:#f7f8fc;
+    --card:rgba(255,255,255,.88);
+    --ink:#171b3a;
+    --muted:#505873;
+    --line:#e1e5f0;
+    --accent:#4338ca;
+    --accent-hover:#3329a8;
+    --on:#fff;
+    --pass:#087a50;
+    --shadow:0 1rem 2.5rem rgba(23,27,58,.07);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:6rem; }
+  body {
+    min-height:100vh;
+    margin:0;
+    background:
+      radial-gradient(ellipse at 8% 5%, rgba(99,102,241,.11), transparent 32rem),
+      radial-gradient(ellipse at 92% 30%, rgba(56,189,248,.09), transparent 30rem),
+      var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .skip-link {
+    position:fixed;
+    z-index:20;
+    top:.75rem;
+    left:.75rem;
+    padding:.65rem 1rem;
+    transform:translateY(-160%);
+    border-radius:.5rem;
+    background:var(--ink);
+    color:#fff;
+  }
+  .skip-link:focus { transform:translateY(0); }
+  header {
+    position:sticky;
+    z-index:10;
+    top:0;
+    border-bottom:1px solid rgba(225,229,240,.85);
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+  nav, main, footer { width:min(100%,62rem); margin-inline:auto; padding-inline:1.25rem; }
+  nav, footer, .actions { display:flex; flex-wrap:wrap; gap:.65rem 1.2rem; align-items:center; }
+  nav { min-height:4.5rem; padding-block:.65rem; }
+  a { color:var(--accent); text-underline-offset:.22em; transition:color .2s ease; }
+  a:hover { color:var(--accent-hover); }
+  a:focus-visible { outline:3px solid #818cf8; outline-offset:4px; border-radius:.2rem; }
+  nav a { padding:.35rem 0; color:var(--ink); text-decoration:none; }
+  nav a:not(.brand):not(.button):hover { color:var(--accent); }
+  nav .brand { margin-right:auto; font-weight:800; letter-spacing:-.025em; }
+  a.button {
+    display:inline-flex;
+    min-height:2.75rem;
+    align-items:center;
+    justify-content:center;
+    padding:.55rem 1.1rem;
+    border:1px solid transparent;
+    border-radius:.6rem;
+    background:var(--accent);
+    box-shadow:0 .35rem .9rem rgba(67,56,202,.2);
+    color:var(--on);
+    font-weight:650;
+    text-decoration:none;
+    transition:background .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  a.button:hover { transform:translateY(-2px); background:var(--accent-hover); box-shadow:0 .6rem 1.2rem rgba(67,56,202,.25); color:var(--on); }
+  main { min-height:65vh; padding-block:clamp(1.5rem,4vw,3rem); }
+  h1, h2, h3 { color:var(--ink); line-height:1.2; letter-spacing:-.025em; }
+  h1 { max-width:18ch; margin:0 0 1rem; font-size:clamp(2.2rem,6vw,3.75rem); }
+  h2 { margin:0 0 1rem; font-size:clamp(1.5rem,3vw,1.9rem); }
+  h3 { margin:0 0 .5rem; font-size:1.15rem; }
+  p { color:var(--muted); }
+  section { padding:clamp(2.5rem,6vw,4rem) 0; border-bottom:1px solid rgba(225,229,240,.9); }
+  .hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(13rem,.8fr); gap:clamp(2rem,6vw,4rem); align-items:center; padding-block:clamp(3rem,8vw,6rem); }
+  .hero > div:first-child { max-width:39rem; }
+  .hero > div:first-child > p { max-width:58ch; }
+  .hero .actions { margin-top:1.5rem; }
   .photo-frame {
     width:min(18rem,100%);
     aspect-ratio:1;
@@ -59,11 +129,41 @@ const { title, description = 'Ritesh Kumar, test automation engineer building to
   }
   .photo-frame:hover { transform:perspective(800px) rotateY(0) rotateX(0) translateY(-.35rem); box-shadow:0 1.75rem 3.5rem rgba(23,27,58,.2), 0 .55rem 1.1rem rgba(67,56,202,.16); }
   .photo { width:100%; height:100%; display:block; object-fit:cover; object-position:center 28%; border-radius:50%; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1rem; }
-  .card, article { background:var(--card); border:1px solid var(--line); border-radius:.6rem; padding:1.25rem; margin-bottom:1rem; }
-  .card { margin:0; } .card h3, article h2, article h3 { margin:0 0 .5rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; }
+  .card, article {
+    margin-bottom:1rem;
+    padding:1.35rem;
+    border:1px solid rgba(225,229,240,.95);
+    border-radius:.9rem;
+    background:var(--card);
+    box-shadow:var(--shadow);
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card { margin:0; }
+  .card h3, article h2, article h3 { margin:0 0 .5rem; }
+  .card:hover, article:hover { transform:translateY(-3px); border-color:#c7cafa; box-shadow:0 1.25rem 2.5rem rgba(23,27,58,.11); }
   .checks { list-style:none; padding:0; columns:16rem; }
+  .checks li { break-inside:avoid; padding:.2rem 0; color:var(--muted); }
   .checks li::before { content:"✓ "; color:var(--pass); font-weight:800; }
-  img { max-width:100%; } pre { overflow-x:auto; padding:1rem; }
-  footer { padding-block:2rem; }
+  img { max-width:100%; }
+  iframe { display:block; max-width:100%; margin-block:1.5rem; background:#fff; }
+  pre { overflow-x:auto; padding:1rem; }
+  footer { gap:1rem 1.5rem; padding-block:2rem; border-top:1px solid var(--line); }
+  @keyframes page-enter {
+    from { opacity:0; transform:translateY(8px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    main { animation:page-enter .5s ease-out both; }
+  }
+  @media (max-width:640px) {
+    nav { gap:.35rem .85rem; }
+    nav .brand { width:100%; margin-right:0; }
+    .hero { grid-template-columns:1fr; }
+    .photo-frame { width:min(16rem,80vw); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
 </style>
