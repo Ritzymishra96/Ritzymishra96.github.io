@@ -1,0 +1,58 @@
+---
+import { projects } from '../data/projects';
+
+const technologies = [...new Set(projects.flatMap((project) => project.technologies))];
+---
+<div class="project-showcase">
+  <div class="project-filters" role="group" aria-label="Filter projects by technology">
+    <button class="filter-button" type="button" data-project-filter="all" aria-pressed="true">All</button>
+    {technologies.map((technology) => (
+      <button class="filter-button" type="button" data-project-filter={technology} aria-pressed="false">
+        {technology}
+      </button>
+    ))}
+    <span class="project-count" aria-live="polite">{projects.length} {projects.length === 1 ? 'project' : 'projects'}</span>
+  </div>
+  <div class="project-grid">
+    {projects.map((project) => (
+      <article class="project-card" data-project-card data-technologies={project.technologies.join('|')} data-reveal>
+        <p class="section-kicker">TEST AUTOMATION</p>
+        <h3>
+          <a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a>
+        </h3>
+        <p>{project.description}</p>
+        <ul class="tag-list" aria-label="Technologies">
+          {project.technologies.map((technology) => <li>{technology}</li>)}
+        </ul>
+        <a class="project-link" href={project.url} target="_blank" rel="noopener noreferrer">
+          View project <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <p class="empty-state" data-project-empty hidden>No projects match this technology yet.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.project-showcase').forEach((showcase) => {
+    const filters = showcase.querySelectorAll<HTMLButtonElement>('[data-project-filter]');
+    const cards = showcase.querySelectorAll<HTMLElement>('[data-project-card]');
+    const count = showcase.querySelector<HTMLElement>('.project-count');
+    const emptyState = showcase.querySelector<HTMLElement>('[data-project-empty]');
+
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        const technology = filter.dataset.projectFilter ?? 'all';
+        let visibleCount = 0;
+        filters.forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+        cards.forEach((card) => {
+          const matches = technology === 'all' || (card.dataset.technologies ?? '').split('|').includes(technology);
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+        if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+      });
+    });
+  });
+</script>

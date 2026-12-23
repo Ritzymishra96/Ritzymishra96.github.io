@@ -1,14 +1,71 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-<Base title="Articles">
-  <h1>Articles</h1>
-  {posts.map((post) => (
-    <article>
-      <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
-      <p>{post.data.description}</p>
-    </article>
-  ))}
+<Base
+  title="Articles | Ritesh Kumar"
+  description="Articles by Ritesh Kumar on test automation and learning AI/ML."
+>
+  <section class="numbered-section" aria-labelledby="articles-title">
+    <p class="eyebrow">Notes from the work and the learning</p>
+    <h1 id="articles-title">Articles</h1>
+    <div class="article-tools">
+      <label class="search-label" for="article-search">
+        Search articles
+        <input
+          class="search-input"
+          id="article-search"
+          type="search"
+          placeholder="Try “automation” or “AI”"
+          autocomplete="off"
+          aria-describedby="article-search-help"
+          data-article-search
+        />
+      </label>
+      <p id="article-search-help">Search article titles and summaries.</p>
+    </div>
+    <p class="article-result-count" role="status" aria-live="polite" data-article-count>
+      Showing {posts.length} {posts.length === 1 ? 'article' : 'articles'}
+    </p>
+    <div class="article-grid">
+      {posts.map((post) => (
+        <article
+          class="article-card"
+          data-article-card
+          data-search-text={`${post.data.title} ${post.data.description}`.toLocaleLowerCase()}
+          data-reveal
+        >
+          <p class="section-kicker">{post.data.pubDate.toDateString()}</p>
+          <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+          <a class="text-link" href={`/blog/${post.id}`}>Read article <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+    <p class="empty-state" data-article-empty hidden>No articles match that search. Try another term.</p>
+  </section>
 </Base>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('[data-article-search]');
+  const articleCards = document.querySelectorAll<HTMLElement>('[data-article-card]');
+  const resultCount = document.querySelector<HTMLElement>('[data-article-count]');
+  const emptyState = document.querySelector<HTMLElement>('[data-article-empty]');
+
+  searchInput?.addEventListener('input', () => {
+    const query = (searchInput.value ?? '').trim().toLocaleLowerCase();
+    let visibleCount = 0;
+    articleCards.forEach((card) => {
+      const matches = (card.dataset.searchText ?? '').includes(query);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+    if (resultCount) {
+      resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'article' : 'articles'}`;
+    }
+    if (emptyState) emptyState.hidden = visibleCount > 0;
+  });
+</script>

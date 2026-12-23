@@ -1,58 +1,178 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
-const skills = [
-  ['UI automation', 'Playwright, Selenium, TOSCA, SAP automation'],
-  ['API testing', 'Playwright, Postman, REST Assured'],
-  ['Languages', 'Java, JavaScript, TypeScript, Python'],
-  ['Databases', 'SQL, MySQL'],
-  ['CI/CD and cloud', 'Jenkins, Azure Pipelines, Azure, Docker'],
-  ['Learning now', 'Prompting, Claude Projects, AI Studio at Scaler'],
-];
-const checks = ['New customer registration', 'Login with valid details', 'Rejection of a wrong password', 'Product search', 'Search with no results', 'Cart total', 'Checkout and order confirmation'];
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const tools = ['Playwright', 'TOSCA', 'Selenium', 'REST Assured', 'Postman', 'Jenkins', 'Azure', 'Docker'];
 ---
-<Base title="Ritesh Kumar | Test Automation Engineer">
-  <section class="hero">
-    <div>
-      <h1>I test software, and I’m learning to build with AI.</h1>
-      <p>I’m Ritesh Kumar, an Automation Test Engineer working with TOSCA, Playwright and Selenium.</p>
-      <p>Mobile: <a href="tel:+918669016698">+91 86690 16698</a><br />Email: <a href="mailto:rm41327@gmail.com">rm41327@gmail.com</a></p>
-      <div class="actions"><a class="button" href="/projects">See my projects</a><a href="/blog">Read my articles</a></div>
+<Base
+  title="Ritesh Kumar | Test Automation Engineer moving into AI/ML"
+  description="Ritesh Kumar is a test automation engineer moving into AI/ML, experienced with Playwright, TOSCA, Selenium, and API testing."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="hero-number" aria-hidden="true">01 /</span> Test automation engineer <span aria-hidden="true">/</span> AI/ML learner</p>
+      <h1 id="hero-title">Ritesh Kumar</h1>
+      <p class="hero-position">I build reliable test automation and am moving into AI/ML.</p>
+      <p class="hero-description">
+        Automation across UI, API, and database layers, with a growing focus on applying AI to software quality.
+      </p>
+      <div class="button-row">
+        <a class="button" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="#contact">Contact me</a>
+      </div>
     </div>
-    <div class="photo-frame">
-      <img class="photo" src="/photo.jpg" alt="Photo of Ritesh Kumar" />
+    <figure class="hero-visual" data-reveal>
+      <svg class="test-run-graphic" viewBox="0 0 520 350" role="img" aria-labelledby="test-run-title test-run-description">
+        <title id="test-run-title">An automated test run changes from pending to passed</title>
+        <desc id="test-run-description">A three-step UI test flow through login, product search, and checkout.</desc>
+        <rect class="run-panel" x="5" y="5" width="510" height="335" rx="24" />
+        <circle class="run-accent" cx="35" cy="36" r="5" />
+        <circle class="run-muted" cx="53" cy="36" r="5" opacity=".45" />
+        <circle class="run-muted" cx="71" cy="36" r="5" opacity=".25" />
+        <text class="run-ink" x="34" y="81" font-size="16" font-weight="750" letter-spacing="1.4">AUTOMATION RUN</text>
+        <text class="run-muted" x="34" y="105" font-size="12">E-commerce UI flow</text>
+        <rect x="386" y="61" width="93" height="31" rx="15.5" fill="var(--surface-muted)" />
+        <text class="run-ink" x="432.5" y="81" text-anchor="middle" font-size="11" font-weight="700">E2E TEST</text>
+
+        <path class="run-line" d="M91 181H429" fill="none" stroke-width="4" stroke-linecap="round" />
+        <path class="run-progress" d="M91 181H429" fill="none" stroke-width="4" stroke-linecap="round" />
+
+        <circle cx="91" cy="181" r="20" fill="var(--mint)" />
+        <path d="m82 181 6 6 12-13" fill="none" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="run-ink" x="91" y="224" text-anchor="middle" font-size="12" font-weight="700">LOGIN</text>
+        <text class="run-muted" x="91" y="243" text-anchor="middle" font-size="10">credentials</text>
+
+        <circle cx="260" cy="181" r="20" fill="var(--blue)" />
+        <path d="m251 181 6 6 12-13" fill="none" stroke="var(--surface)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="run-ink" x="260" y="224" text-anchor="middle" font-size="12" font-weight="700">SEARCH</text>
+        <text class="run-muted" x="260" y="243" text-anchor="middle" font-size="10">products</text>
+
+        <circle cx="429" cy="181" r="20" fill="var(--accent)" />
+        <g class="run-pending">
+          <circle cx="429" cy="181" r="8" fill="none" stroke="var(--surface)" stroke-width="2.5" stroke-dasharray="28 20" />
+        </g>
+        <path class="run-check" d="m420 181 6 6 12-13" fill="none" stroke="var(--surface)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="run-ink" x="429" y="224" text-anchor="middle" font-size="12" font-weight="700">CHECKOUT</text>
+        <text class="run-muted" x="429" y="243" text-anchor="middle" font-size="10">order flow</text>
+
+        <g class="run-pending">
+          <text class="run-muted" x="234" y="294" font-size="11" font-weight="700" letter-spacing="1">TEST STATUS</text>
+          <text class="run-ink" x="234" y="317" font-size="17" font-weight="800">PENDING</text>
+        </g>
+        <g class="run-passed">
+          <text class="run-muted" x="234" y="294" font-size="11" font-weight="700" letter-spacing="1">TEST STATUS</text>
+          <text class="run-ink" x="234" y="317" font-size="17" font-weight="800">PASSED</text>
+          <circle cx="215" cy="310" r="10" fill="var(--mint)" />
+          <path d="m210 310 3 3 6-7" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </svg>
+      <img class="hero-portrait" src="/photo.jpg" alt="Ritesh Kumar" width="128" height="128" fetchpriority="high" />
+      <figcaption>From pending checks to a passing run.</figcaption>
+    </figure>
+  </section>
+
+  <section class="numbered-section" aria-labelledby="stats-title">
+    <div class="section-heading" data-reveal>
+      <span class="section-number" aria-hidden="true">02</span>
+      <h2 id="stats-title">Quality, built with a team.</h2>
+    </div>
+    <dl class="stats-grid">
+      <div class="stat-card" data-reveal>
+        <dt class="stat-label">test cases designed and executed with a team at EPAM</dt>
+        <dd class="stat-number" data-count="200" data-suffix="+" aria-label="200 plus">200+</dd>
+      </div>
+      <div class="stat-card" data-reveal>
+        <dt class="stat-label">team members led at EPAM</dt>
+        <dd class="stat-number" data-count="4" aria-label="4">4</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="numbered-section" aria-labelledby="tools-title">
+    <div class="section-heading" data-reveal>
+      <span class="section-number" aria-hidden="true">03</span>
+      <h2 id="tools-title">Tools I work with</h2>
+      <button
+        class="marquee-toggle"
+        type="button"
+        data-tool-toggle
+        aria-controls="tool-strip"
+        aria-pressed="false"
+      >Pause tools</button>
+    </div>
+    <div class="tool-marquee" id="tool-strip" aria-label="Scrolling list of test automation and engineering tools">
+      <div class="tool-track">
+        <div class="tool-group">
+          {tools.map((tool) => <span class="tool-chip">{tool}</span>)}
+        </div>
+        <div class="tool-group" aria-hidden="true">
+          {tools.map((tool) => <span class="tool-chip">{tool}</span>)}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="about">
-    <h2>About me</h2>
-    <p>I work in software testing and automation across UI, API and database layers, including SAP, payments and tax applications. I have led QA teams and use GitHub Copilot and MCP servers for AI-assisted testing.</p>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="grid">
-      {skills.map(([name, items]) => <div class="card"><h3>{name}</h3><p>{items}</p></div>)}
+  <section class="numbered-section" id="experience" aria-labelledby="experience-title">
+    <div class="section-heading" data-reveal>
+      <span class="section-number" aria-hidden="true">04</span>
+      <h2 id="experience-title">Experience &amp; direction</h2>
     </div>
+    <ol class="timeline">
+      <li class="timeline-item" data-reveal>
+        <span class="timeline-tag">EPAM · TEST AUTOMATION</span>
+        <h3>Automation and QA leadership</h3>
+        <p>Designed and executed 200+ test cases with a team, and led a team of four.</p>
+      </li>
+      <li class="timeline-item" data-reveal>
+        <span class="timeline-tag">CURRENT FOCUS · SCALER</span>
+        <h3>Moving from test automation to AI/ML</h3>
+        <p>Studying AI/ML engineering and exploring AI-assisted testing with GitHub Copilot and MCP servers.</p>
+      </li>
+    </ol>
   </section>
 
-  <section>
-    <h2>What my QKart test suite checks</h2>
-    <ul class="checks">{checks.map((c) => <li>{c}</li>)}</ul>
-    <a href="https://github.com/Ritzymishra96/QKart_Playwright_Project">View the code on GitHub</a>
-  </section>
-
-  <section>
-    <h2>Latest articles</h2>
-    <div class="grid">
-      {posts.map((p) => <div class="card"><h3><a href={`/blog/${p.id}`}>{p.data.title}</a></h3><p>{p.data.description}</p></div>)}
+  <section class="numbered-section" id="projects" aria-labelledby="projects-title">
+    <div class="section-heading" data-reveal>
+      <span class="section-number" aria-hidden="true">05</span>
+      <h2 id="projects-title">Selected project</h2>
     </div>
+    <ProjectShowcase />
+    <a class="text-link" href="/projects">Project details <span aria-hidden="true">→</span></a>
   </section>
 
-  <section id="contact">
-    <h2>Work with me</h2>
-    <p>Hiring for test automation, or want to talk about testing AI features?</p>
-    <a class="button" href="mailto:rm41327@gmail.com">Email me</a>
+  <section class="numbered-section" id="articles" aria-labelledby="articles-title">
+    <div class="section-heading" data-reveal>
+      <span class="section-number" aria-hidden="true">06</span>
+      <h2 id="articles-title">Latest articles</h2>
+    </div>
+    <div class="article-grid">
+      {posts.map((post) => (
+        <article class="article-card" data-reveal>
+          <p class="section-kicker">{post.data.pubDate.toDateString()}</p>
+          <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
+          <p>{post.data.description}</p>
+          <a class="text-link" href={`/blog/${post.id}`}>Read article <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+    <a class="text-link" href="/blog">Browse all articles <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="numbered-section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel" data-reveal>
+      <div>
+        <p class="section-kicker">07 / CONTACT</p>
+        <h2 id="contact-title">Let’s build better software.</h2>
+        <p>For test automation opportunities or conversations about AI/ML and software quality.</p>
+      </div>
+      <div class="button-row">
+        <a class="button" href="mailto:rm41327@gmail.com">Email me</a>
+        <a class="button button-secondary" href="https://linkedin.com/in/ritesh-kumar-96743515a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
   </section>
 </Base>

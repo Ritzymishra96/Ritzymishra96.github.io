@@ -1,21 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-const projects = [
-  {
-    name: 'QKart e-commerce: Playwright framework',
-    about: 'Seven end-to-end UI tests for a practice shopping app, covering registration, login, product search, cart total and checkout. Built with Page Object Model, custom fixtures and parallel runs with HTML reports.',
-    stack: 'Playwright, JavaScript',
-    url: 'https://github.com/Ritzymishra96/QKart_Playwright_Project',
-  },
-];
+import ProjectShowcase from '../components/ProjectShowcase.astro';
 ---
-<Base title="Projects">
-  <h1>Projects</h1>
-  {projects.map((p) => (
-    <article>
-      <h2><a href={p.url}>{p.name}</a></h2>
-      <p>{p.about}</p>
-      <p><small>{p.stack}</small></p>
-    </article>
-  ))}
+<Base
+  title="Projects | Ritesh Kumar"
+  description="Test automation projects built with Playwright and JavaScript by Ritesh Kumar."
+>
+  <section class="numbered-section" aria-labelledby="projects-title">
+    <p class="eyebrow">Selected work</p>
+    <h1 id="projects-title">Projects</h1>
+    <p class="hero-description">A practical look at how I design and build test automation.</p>
+    <ProjectShowcase />
+  </section>
 </Base>
