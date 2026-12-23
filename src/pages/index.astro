@@ -1,30 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const skills = [
+  ['UI automation', 'Playwright, Selenium, TOSCA, SAP automation'],
+  ['API testing', 'Playwright, Postman, REST Assured'],
+  ['Languages', 'Java, JavaScript, TypeScript, Python'],
+  ['Databases', 'SQL, MySQL'],
+  ['CI/CD and cloud', 'Jenkins, Azure Pipelines, Azure, Docker'],
+  ['Learning now', 'Prompting, Claude Projects, AI Studio at Scaler'],
+];
+const checks = ['New customer registration', 'Login with valid details', 'Rejection of a wrong password', 'Product search', 'Search with no results', 'Cart total', 'Checkout and order confirmation'];
 ---
 <Base title="Ritesh Kumar | Test Automation Engineer">
-  <h1>Ritesh Kumar</h1>
-  <p>Automation Test Engineer building toward AI/ML engineering. I test frontends and backends with TOSCA, Playwright and Selenium.</p>
+  <section class="hero">
+    <div>
+      <h1>I test software, and I’m learning to build with AI.</h1>
+      <p>I’m Ritesh Kumar, an Automation Test Engineer working with TOSCA, Playwright and Selenium.</p>
+      <p>Mobile: <a href="tel:+918669016698">+91 86690 16698</a><br />Email: <a href="mailto:rm41327@gmail.com">rm41327@gmail.com</a></p>
+      <div class="actions"><a class="button" href="/projects">See my projects</a><a href="/blog">Read my articles</a></div>
+    </div>
+    <img class="photo" src="/photo.jpg" alt="Photo of Ritesh Kumar" />
+  </section>
 
-  <h2>About</h2>
-  <p>I work in software testing and automation across UI, API and database layers, including SAP, payments and tax applications. I have led QA teams and use GitHub Copilot and MCP servers for AI-assisted testing.</p>
+  <section id="about">
+    <h2>About me</h2>
+    <p>I work in software testing and automation across UI, API and database layers, including SAP, payments and tax applications. I have led QA teams and use GitHub Copilot and MCP servers for AI-assisted testing.</p>
+  </section>
 
-  <h2>Skills</h2>
-  <ul>
-    <li>UI automation: Playwright, Selenium, TOSCA, SAP automation</li>
-    <li>API testing: Playwright, Postman, REST Assured</li>
-    <li>Languages: Java, JavaScript, TypeScript, Python</li>
-    <li>Databases: SQL, MySQL</li>
-    <li>CI/CD and cloud: Jenkins, Azure Pipelines, Azure, Docker</li>
-  </ul>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      {skills.map(([name, items]) => <div class="card"><h3>{name}</h3><p>{items}</p></div>)}
+    </div>
+  </section>
 
-  <h2>Currently learning (Scaler, AI/ML Engineering)</h2>
-  <p>Prompting, Claude Projects, AI Studio.</p>
+  <section>
+    <h2>What my QKart test suite checks</h2>
+    <ul class="checks">{checks.map((c) => <li>{c}</li>)}</ul>
+    <a href="https://github.com/Ritzymishra96/QKart_Playwright_Project">View the code on GitHub</a>
+  </section>
 
-  <h2>Contact</h2>
-  <ul>
-    <li><a href="https://github.com/Ritzymishra96">GitHub</a></li>
-    <li><a href="https://linkedin.com/in/ritesh-kumar-96743515a/">LinkedIn</a></li>
-    <li><a href="https://leetcode.com/u/rm41327/">LeetCode</a></li>
-    <li><a href="mailto:rm41327@gmail.com">Email</a></li>
-  </ul>
+  <section>
+    <h2>Latest articles</h2>
+    <div class="grid">
+      {posts.map((p) => <div class="card"><h3><a href={`/blog/${p.id}`}>{p.data.title}</a></h3><p>{p.data.description}</p></div>)}
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Work with me</h2>
+    <p>Hiring for test automation, or want to talk about testing AI features?</p>
+    <a class="button" href="mailto:rm41327@gmail.com">Email me</a>
+  </section>
 </Base>
