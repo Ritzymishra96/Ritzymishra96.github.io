@@ -29,7 +29,7 @@ const { title, description = 'Ritesh Kumar, test automation engineer building to
   </body>
 </html>
 <style is:global>
-  :root { color-scheme: light dark; --bg:#f5f7ff; --card:#fff; --ink:#171b3a; --line:#d5daf0; --accent:#4338ca; --on:#fff; --pass:#087a50; }
+  :root { color-scheme: light; --bg:#fff; --card:#fff; --ink:#171b3a; --line:#dfe3ef; --accent:#4338ca; --on:#fff; --pass:#087a50; }
   @media (prefers-color-scheme: dark) { :root { --bg:#12142b; --card:#1b1e3d; --ink:#eceefd; --line:#343963; --accent:#a9a4ff; --on:#12142b; --pass:#4ed6a0; } }
   html { scroll-behavior:smooth; scroll-padding-top:5rem; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,sans-serif; line-height:1.6; }
@@ -45,7 +45,20 @@ const { title, description = 'Ritesh Kumar, test automation engineer building to
   section { padding:3.5rem 0; border-bottom:1px solid var(--line); }
   .hero { display:flex; flex-wrap:wrap-reverse; gap:2.5rem; align-items:center; }
   .hero > div { flex:1 1 20rem; }
-  .photo { width:min(17rem,100%); aspect-ratio:1; object-fit:cover; border-radius:50%; border:6px solid var(--accent); margin:auto; }
+  .photo-frame {
+    width:min(18rem,100%);
+    aspect-ratio:1;
+    margin:auto;
+    padding:.55rem;
+    border-radius:50%;
+    background:#fff;
+    border:1px solid #e5e7ef;
+    box-shadow:0 1.25rem 3rem rgba(23,27,58,.16), 0 .45rem 1rem rgba(67,56,202,.12);
+    transform:perspective(800px) rotateY(-3deg) rotateX(2deg);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .photo-frame:hover { transform:perspective(800px) rotateY(0) rotateX(0) translateY(-.35rem); box-shadow:0 1.75rem 3.5rem rgba(23,27,58,.2), 0 .55rem 1.1rem rgba(67,56,202,.16); }
+  .photo { width:100%; height:100%; display:block; object-fit:cover; object-position:center 28%; border-radius:50%; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1rem; }
   .card, article { background:var(--card); border:1px solid var(--line); border-radius:.6rem; padding:1.25rem; margin-bottom:1rem; }
   .card { margin:0; } .card h3, article h2, article h3 { margin:0 0 .5rem; }
