@@ -1,0 +1,28 @@
+---
+const { title, description = 'Ritesh Kumar, test automation engineer building toward AI/ML engineering.' } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav><a href="/">Home</a><a href="/projects">Projects</a><a href="/blog">Articles</a></nav>
+    <main><slot /></main>
+  </body>
+</html>
+<style is:global>
+  :root { color-scheme: light dark; --bg:#f7f9fb; --ink:#14233b; --line:#cfd8e3; --pass:#0b7a4b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1a2b; --ink:#e4ebf5; --line:#2c3d58; --pass:#4fd29a; } }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,sans-serif; max-width:45rem; margin:auto; padding:1rem; line-height:1.6; }
+  nav { display:flex; gap:1.25rem; border-bottom:1px solid var(--line); padding-bottom:.75rem; margin-bottom:2.5rem; }
+  a { color:var(--pass); }
+  h1 { font-size:2.5rem; line-height:1.15; margin:0 0 .5rem; }
+  h2 { margin-top:2.5rem; }
+  article { border-left:3px solid var(--pass); padding-left:1rem; margin:2rem 0; }
+  article h2, article h3 { margin:0; }
+  img { max-width:100%; }
+  pre { overflow-x:auto; padding:1rem; }
+</style>
