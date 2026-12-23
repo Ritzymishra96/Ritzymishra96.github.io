@@ -1,0 +1,273 @@
+---
+const skills = [
+  'UI automation',
+  'API testing',
+  'Playwright',
+  'TOSCA',
+  'AI/ML engineering',
+  'Prompting',
+  'Claude Projects',
+  'AI Studio',
+];
+---
+<div class="badge-stage" data-badge-stage>
+  <div class="badge-display">
+    <svg class="badge-lanyard" viewBox="0 0 80 140" aria-hidden="true">
+      <path class="lanyard-shadow" d="M22 0v90c0 31 6 42 18 42s18-11 18-42V0" />
+      <path class="lanyard-ribbon" d="M22 0v90c0 31 6 42 18 42s18-11 18-42V0" />
+      <path class="lanyard-stitch" d="M26 0v88c0 27 5 37 14 37s14-10 14-37V0" />
+    </svg>
+    <span class="badge-clip" aria-hidden="true"></span>
+    <div class="id-badge" data-id-badge>
+      <div class="badge-card">
+        <button
+          class="badge-face badge-front"
+          type="button"
+          data-badge-front
+          aria-label="Ritesh Kumar ID badge. Show skills and links."
+          aria-controls="badge-details"
+          aria-expanded="false"
+        >
+          <span class="badge-front-header">
+            <span class="badge-issuer">PORTFOLIO ACCESS</span>
+            <span class="badge-serial">RK-001</span>
+          </span>
+          <img src="/photo.jpg" alt="" width="128" height="128" />
+          <span class="badge-name">Ritesh Kumar</span>
+          <span class="badge-role">Test Automation Engineer <span aria-hidden="true">→</span> AI/ML</span>
+          <span class="badge-front-footer">
+            <span class="badge-status"><span aria-hidden="true"></span> AI/ML LEARNING</span>
+            <span class="badge-hint">Tap to flip</span>
+          </span>
+        </button>
+        <div class="badge-face badge-back" id="badge-details" aria-hidden="true" inert>
+          <div class="badge-back-header">
+            <div>
+              <span class="badge-issuer">SKILLS &amp; LINKS</span>
+              <h3>What I work on</h3>
+            </div>
+            <button class="badge-return" type="button" data-badge-back aria-label="Flip badge back">
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+          <ul class="badge-skills" aria-label="Skills and learning areas">
+            {skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+          <nav class="badge-links" aria-label="Ritesh Kumar links">
+            <a href="https://github.com/Ritzymishra96" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://linkedin.com/in/ritesh-kumar-96743515a/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://leetcode.com/u/rm41327/" target="_blank" rel="noopener noreferrer">LeetCode <span aria-hidden="true">↗</span></a>
+            <a href="mailto:rm41327@gmail.com">Email <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <p class="badge-instructions">Drag the badge to move it. Click, tap, or press Enter to flip.</p>
+  </div>
+</div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-badge-stage]');
+  const badge = stage?.querySelector<HTMLElement>('[data-id-badge]');
+  const front = badge?.querySelector<HTMLButtonElement>('[data-badge-front]');
+  const back = badge?.querySelector<HTMLElement>('.badge-back');
+  const backButton = badge?.querySelector<HTMLButtonElement>('[data-badge-back]');
+
+  if (stage && badge && front && back && backButton) {
+    let flipped = false;
+    let activePointer: number | null = null;
+    let startX = 0;
+    let startY = 0;
+    let dragged = false;
+    let suppressClick = false;
+    const card = badge.querySelector<HTMLElement>('.badge-card');
+
+    const setFlipped = (next: boolean) => {
+      if (flipped === next) return;
+      flipped = next;
+      badge.classList.toggle('is-flipped', flipped);
+      front.setAttribute('aria-expanded', String(flipped));
+      front.setAttribute('aria-hidden', String(flipped));
+      front.toggleAttribute('inert', flipped);
+      back.setAttribute('aria-hidden', String(!flipped));
+      back.toggleAttribute('inert', !flipped);
+      if (card) {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      }
+      badge.classList.remove('is-hovered');
+      (flipped ? backButton : front).focus({ preventScroll: true });
+    };
+
+    front.addEventListener('click', () => setFlipped(true));
+    backButton.addEventListener('click', () => setFlipped(false));
+    back.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a, button')) return;
+      setFlipped(false);
+    });
+
+    badge.addEventListener('click', (event) => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, true);
+
+    badge.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      if (event.target instanceof Element && event.target.closest('.badge-back a, .badge-back button')) return;
+      activePointer = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      dragged = false;
+    });
+
+    badge.addEventListener('pointermove', (event) => {
+      if (activePointer === event.pointerId) {
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+        if (!dragged && Math.hypot(deltaX, deltaY) > 7) {
+          dragged = true;
+          badge.classList.add('is-dragging');
+          badge.setPointerCapture(event.pointerId);
+        }
+        if (dragged) {
+          badge.style.setProperty('--drag-x', `${deltaX}px`);
+          badge.style.setProperty('--drag-y', `${deltaY}px`);
+          badge.style.setProperty('--drag-angle', `${Math.max(-16, Math.min(16, deltaX * 0.07))}deg`);
+          if (card) {
+            card.style.setProperty('--tilt-x', `${Math.max(-9, Math.min(9, -deltaY * 0.08))}deg`);
+            card.style.setProperty('--tilt-y', `${Math.max(-12, Math.min(12, deltaX * 0.1))}deg`);
+          }
+        }
+        return;
+      }
+
+      if (event.pointerType !== 'mouse' || !card) return;
+      const bounds = badge.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      card.style.setProperty('--tilt-x', `${(0.5 - y) * 12}deg`);
+      card.style.setProperty('--tilt-y', `${(x - 0.5) * 16}deg`);
+      card.style.setProperty('--glare-x', `${x * 100}%`);
+      card.style.setProperty('--glare-y', `${y * 100}%`);
+      badge.classList.add('is-hovered');
+    });
+
+    const settleDrag = (event: PointerEvent, cancelled = false) => {
+      if (activePointer !== event.pointerId) return;
+      if (dragged && !cancelled) {
+        suppressClick = true;
+        window.setTimeout(() => { suppressClick = false; }, 500);
+      }
+      activePointer = null;
+      dragged = false;
+      badge.classList.remove('is-dragging');
+      badge.style.setProperty('--drag-x', '0px');
+      badge.style.setProperty('--drag-y', '0px');
+      badge.style.setProperty('--drag-angle', '0deg');
+      if (card) {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      }
+    };
+
+    badge.addEventListener('pointerup', (event) => settleDrag(event));
+    badge.addEventListener('pointercancel', (event) => settleDrag(event, true));
+    badge.addEventListener('lostpointercapture', (event) => settleDrag(event as PointerEvent, true));
+    badge.addEventListener('pointerleave', () => {
+      if (activePointer !== null) return;
+      badge.classList.remove('is-hovered');
+      if (card) {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+      }
+    });
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      badge.classList.add('is-intro-pending');
+      const introObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          badge.classList.remove('is-intro-pending');
+          badge.classList.add('is-swinging');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.35 });
+      introObserver.observe(stage);
+      badge.addEventListener('animationend', (event) => {
+        if (event.animationName === 'badge-swing-in') badge.classList.remove('is-swinging');
+      });
+    }
+  }
+</script>
+
+<style>
+  .badge-stage { display:grid; justify-items:center; padding:1rem; }
+  .badge-display { position:relative; display:grid; width:min(100%,25rem); justify-items:center; padding-top:8rem; perspective:1400px; }
+  .badge-lanyard { position:absolute; top:0; left:50%; width:4.5rem; height:8rem; overflow:visible; transform:translateX(-50%); }
+  .lanyard-shadow { fill:none; stroke:color-mix(in srgb,var(--ink) 20%,transparent); stroke-width:16; stroke-linecap:round; }
+  .lanyard-ribbon { fill:none; stroke:var(--accent); stroke-width:12; stroke-linecap:round; }
+  .lanyard-stitch { fill:none; stroke:var(--on-accent); stroke-width:1.1; stroke-dasharray:3 6; opacity:.5; }
+  .badge-clip { position:absolute; z-index:2; top:7.62rem; left:50%; width:2.2rem; height:.68rem; transform:translateX(-50%); border:1.5px solid #aeb6bb; border-radius:.25rem; background:linear-gradient(#f4f3ef,#c7cdd0 45%,#f4f3ef); box-shadow:0 .12rem .25rem rgba(0,0,0,.16); }
+  .id-badge { position:relative; z-index:1; width:min(18rem,calc(100vw - 3rem)); height:25rem; touch-action:pan-y pinch-zoom; cursor:grab; transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) rotate(var(--drag-angle,0deg)); transition:transform .72s cubic-bezier(.2,.95,.28,1.28), opacity .3s ease; user-select:none; -webkit-user-select:none; }
+  .id-badge.is-dragging { z-index:5; cursor:grabbing; transition:none; }
+  .id-badge.is-hovered:not(.is-dragging) { transform-origin:50% -7.6rem; animation:badge-pendulum 1.8s ease-in-out infinite; }
+  .id-badge.is-intro-pending { opacity:0; transform:translate3d(0,-2rem,0) rotate(-8deg); }
+  .id-badge.is-swinging { animation:badge-swing-in 1.1s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes badge-swing-in {
+    0% { opacity:0; transform:translate3d(0,-2.5rem,0) rotate(-12deg); }
+    58% { opacity:1; transform:translate3d(0,.8rem,0) rotate(5deg); }
+    78% { transform:translate3d(0,-.25rem,0) rotate(-2.5deg); }
+    100% { opacity:1; transform:translate3d(0,0,0) rotate(0); }
+  }
+  @keyframes badge-pendulum {
+    0%,100% { transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) rotate(calc(var(--drag-angle,0deg) - 2.5deg)); }
+    50% { transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),0) rotate(calc(var(--drag-angle,0deg) + 2.5deg)); }
+  }
+  .badge-card { position:relative; width:100%; height:100%; transform:rotateX(var(--tilt-x,0deg)) rotateY(calc(var(--flipped,0deg) + var(--tilt-y,0deg))); transform-style:preserve-3d; transition:transform .65s cubic-bezier(.22,.75,.18,1); }
+  .is-flipped .badge-card { --flipped:180deg; }
+  .badge-face { position:absolute; inset:0; display:flex; overflow:hidden; flex-direction:column; backface-visibility:hidden; border:1px solid var(--line); border-radius:1.1rem; box-shadow:0 1.25rem 2.75rem rgba(15,24,32,.22); }
+  .badge-face::after { position:absolute; inset:0; background:radial-gradient(circle at var(--glare-x,50%) var(--glare-y,50%),rgba(255,255,255,.52),transparent 48%); content:""; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+  .is-hovered .badge-face::after { opacity:.72; }
+  .badge-front { align-items:center; padding:1.15rem 1.3rem 1.25rem; background:linear-gradient(155deg,var(--surface) 4%,var(--surface-muted) 100%); color:var(--ink); cursor:grab; text-align:center; }
+  .is-dragging .badge-front { cursor:grabbing; }
+  .badge-front-header, .badge-front-footer { display:flex; width:100%; align-items:center; justify-content:space-between; gap:.5rem; }
+  .badge-issuer, .badge-serial { font-size:.66rem; font-weight:850; letter-spacing:.1em; }
+  .badge-issuer { color:var(--accent-strong); }
+  .badge-serial { padding:.3rem .45rem; border-radius:.3rem; background:var(--ink); color:var(--bg); }
+  .badge-front img { width:7.2rem; height:7.2rem; margin:1.2rem 0 .85rem; border:4px solid var(--surface); border-radius:50%; box-shadow:0 .5rem 1.2rem rgba(15,24,32,.16); object-fit:cover; object-position:center 28%; pointer-events:none; }
+  .badge-name { color:var(--ink); font-size:1.7rem; font-weight:850; letter-spacing:-.05em; line-height:1.15; }
+  .badge-role { max-width:17ch; margin-top:.55rem; color:var(--muted); font-size:.95rem; font-weight:700; line-height:1.4; }
+  .badge-role span { color:var(--accent-strong); }
+  .badge-front-footer { margin-top:auto; padding-top:1rem; border-top:1px solid var(--line); }
+  .badge-status { display:inline-flex; align-items:center; gap:.4rem; color:var(--muted); font-size:.62rem; font-weight:850; letter-spacing:.07em; }
+  .badge-status span { width:.48rem; aspect-ratio:1; border-radius:50%; background:var(--mint); }
+  .badge-hint { color:var(--muted); font-size:.68rem; font-weight:700; }
+  .badge-back { padding:1.25rem; transform:rotateY(180deg); background:linear-gradient(145deg,var(--surface),var(--surface-muted)); color:var(--ink); cursor:grab; }
+  .badge-back-header { display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; }
+  .badge-back-header h3 { margin:.25rem 0 0; font-size:1.25rem; }
+  .badge-return { display:grid; width:2.2rem; aspect-ratio:1; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--surface); color:var(--ink); cursor:pointer; font-size:1.15rem; }
+  .badge-skills { display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0; padding:0; list-style:none; }
+  .badge-skills li { padding:.3rem .5rem; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:.68rem; font-weight:750; }
+  .badge-links { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:auto; }
+  .badge-links a { display:flex; min-height:2.25rem; align-items:center; justify-content:space-between; gap:.25rem; padding:.35rem .55rem; border:1px solid var(--line); border-radius:.45rem; color:var(--ink); font-size:.76rem; font-weight:750; text-decoration:none; }
+  .badge-links a:hover { border-color:var(--accent); color:var(--accent-strong); }
+  .badge-instructions { margin:1.25rem 0 0; color:var(--muted); font-size:.8rem; text-align:center; }
+  .badge-stage :focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+  @media (max-width:480px) {
+    .badge-stage { padding-inline:.5rem; }
+    .badge-display { padding-top:7.5rem; }
+    .badge-clip { top:7.12rem; }
+    .id-badge.is-hovered:not(.is-dragging) { transform-origin:50% -7.1rem; }
+    .id-badge { height:24rem; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .id-badge { transition:none; }
+    .id-badge.is-hovered:not(.is-dragging) { animation:none; }
+    .id-badge.is-intro-pending { opacity:1; transform:none; }
+    .id-badge.is-swinging { animation:none; }
+    .badge-card { transition:none; }
+    .badge-face::after { transition:none; }
+  }
+</style>
